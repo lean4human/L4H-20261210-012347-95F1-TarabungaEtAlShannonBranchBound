@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-012347-95F1-TarabungaEtAlShannonBranchBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the identity branch, for each $d\\in B_N$ let the stabilizer basis amplitude at $x\\in B_N$ be\n\n$$\\phi_d(x)=2^{-N/2}(-1)^{x^{\\mathsf{T}}(\\operatorname{diag}(d)+Q')x}\\mathrm{i}^{\\sum_{j=1}^N\\widetilde{c}_j\\widetilde{x}_j}.$$\n\nDefine the measurement law and the comparison law by\n\n$$p_{Q',c}(d)=\\left|\\sum_{x\\in B_N}\\overline{\\phi_d(x)}\\,\\psi(x)\\right|^2,\\qquad q(d)=\\left|\\sum_{x\\in B_N}2^{-N/2}(-1)^{d\\cdot x}|\\psi(x)|\\right|^2.$$\n\nHere $d\\cdot x$ is the binary dot product. Let $S_1(r)=-\\sum_{d\\in B_N}r(d)\\ln r(d)$ be the Shannon entropy in nats, with $0\\ln 0=0$. Does the following inequality hold for every $N,\\psi,Q',c$ satisfying the stated assumptions?\n\n$$S_1(q)\\le S_1(p_{Q',c})$$",
+          "title": "Shannon branch-and-bound conjecture for the identity stabilizer branch",
+          "value": "The proposed lower bound determines whether the entropy of the absolute-amplitude comparison law can justify pruning the identity branch when minimizing Shannon measurement entropy over stabilizer bases."
+        },
+        "zh": {
+          "statement": "在恒等矩阵支路上，对每个 $d\\in B_N$，定义对应稳定子基向量在 $x\\in B_N$ 处的振幅。\n\n$$\\phi_d(x)=2^{-N/2}(-1)^{x^{\\mathsf{T}}(\\operatorname{diag}(d)+Q')x}\\mathrm{i}^{\\sum_{j=1}^N\\widetilde{c}_j\\widetilde{x}_j}.$$\n\n定义测量分布和用于比较的分布。\n\n$$p_{Q',c}(d)=\\left|\\sum_{x\\in B_N}\\overline{\\phi_d(x)}\\,\\psi(x)\\right|^2,\\qquad q(d)=\\left|\\sum_{x\\in B_N}2^{-N/2}(-1)^{d\\cdot x}|\\psi(x)|\\right|^2.$$\n\n这里 $d\\cdot x$ 是二元域内积。记 $S_1(r)=-\\sum_{d\\in B_N}r(d)\\ln r(d)$ 为用自然对数计算的香农熵，并约定 $0\\ln 0=0$。对满足假设的所有 $N,\\psi,Q',c$，下式是否成立？\n\n$$S_1(q)\\le S_1(p_{Q',c})$$",
+          "title": "稳定子恒等矩阵支路上的香农熵分支定界猜想",
+          "value": "该下界关系到在各稳定子基中最小化香农测量熵时，能否用取振幅绝对值后所得分布的熵来剪去恒等矩阵支路。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Poetri Sonya Tarabunga",
+          "Martina Frau",
+          "Tobias Haug",
+          "Emanuele Tirrito",
+          "Lorenzo Piroli"
+        ],
+        "locator": "§V.C, p. 10, the paragraph beginning “We employed this method” that conjectures Eq. (69) for α = 1. The standard form, the two laws, and Eq. (69) are on p. 9. The target specializes to k = N and R = I_N.",
+        "path": "README.md",
+        "prior_credit": "Tarabunga, Frau, Haug, Tirrito and Piroli proved Eq. (69) for integer α > 1 in Appendix C.1 and conjectured the Shannon case in §V.C. TrureTuring later formalized a three-qubit refutation in the identity branch at the fixed Lean declaration cited below.",
+        "revision": "fd8195d59bcc683be3d5841ed1a5137329eb62fd",
+        "sha256": "be24e13030b8d872afaeeb6a28dd7d7a1e754c350a2580700af96960ea67e3b5"
+      },
+      "state": "preparing",
+      "target_digest": "e1185c296bbd42a0ef25ff21c9356ca320e333354ef926a77ffc4784c9e8afd0"
+    }
+  }
 }
