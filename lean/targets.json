@@ -24,6 +24,30 @@
           "value": "该下界关系到在各稳定子基中最小化香农测量熵时，能否用取振幅绝对值后所得分布的熵来剪去恒等矩阵支路。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive dimension includes one qubit. Zero matrices, phases, amplitudes and overlaps are allowed. Zero probability gives zero entropy contribution and equality satisfies the bound.",
+        "correspondence": {
+          "conclusion": "Comparison entropy is at most each measurement entropy, equivalently a lower bound on their finite minimum within the identity branch.",
+          "correspondence": "The frozen README states the specialized formulas explicitly. Lean uses Fin n → ZMod 2, the diagonal matrix plus strict upper part, conjugated squared overlaps and Real.negMulLog. The universal quantifiers and implication premises match the stated assumptions.",
+          "definitions": "Binary words, upper triangular matrix decomposition, binary quadratic sign, integer-lifted complex phase, two squared-overlap laws and the natural-log Shannon sum.",
+          "hypotheses": "Positive natural qubit count, normalized complex amplitude function, strictly upper triangular binary matrix and arbitrary binary phase vector.",
+          "reviewer": "site-review-lO-3oAMfW_PCLKSRGXE4OeT20irIAWv9i4CgM1MfmUU",
+          "scope": "The precise target is the allowed identity branch of the conjectured Shannon bound in arXiv v1. Its refutation disproves the general universal bound. The integer-order proof and independent strong monotonicity questions have separate scope.",
+          "source_statement": "Section V.C p.9 Eq. (69), conjectured at Shannon order on p.10, specialized to k=N, R=I_N with the trivial translation quotient."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sums, binary fields, matrices, real square root, complex phases, norm square, conjugation and Real.negMulLog. The existing negation is recorded at a separate fixed TrureTuring declaration.",
+        "domains": "Finite binary words and matrices, normalized complex amplitudes and real-valued probability entropy. Every diagonal label ranges over the same finite binary word space.",
+        "evidence": {
+          "audit_sha256": "d7f4f132a93602f89f9f8d46acc383f9764be6d7d9923b4fc15d845a78e27dad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c7f64ad416a1b9349997c814a8150a4ada5acc94a69dfa9d10fa7c6828be9dd5"
+        },
+        "nonvacuity": "Unit computational basis states exist for every positive dimension, the zero matrix and phase are admissible, and the source standard form gives orthonormal measurement bases.",
+        "preparer": "site-publication-fd8195d59bcc683be3d5841ed1a5137329eb62fd",
+        "reviewer": "site-review-lO-3oAMfW_PCLKSRGXE4OeT20irIAWv9i4CgM1MfmUU",
+        "source_sha256": "be24e13030b8d872afaeeb6a28dd7d7a1e754c350a2580700af96960ea67e3b5",
+        "target_digest": "e1185c296bbd42a0ef25ff21c9356ca320e333354ef926a77ffc4784c9e8afd0"
+      },
       "source": {
         "authors": [
           "Poetri Sonya Tarabunga",
@@ -38,7 +62,7 @@
         "revision": "fd8195d59bcc683be3d5841ed1a5137329eb62fd",
         "sha256": "be24e13030b8d872afaeeb6a28dd7d7a1e754c350a2580700af96960ea67e3b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1185c296bbd42a0ef25ff21c9356ca320e333354ef926a77ffc4784c9e8afd0"
     }
   }
