@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $N\\ge 1$, $B_N=\\mathbb{F}_2^N$, $\\psi:B_N\\to\\mathbb{C}$ with $\\sum_{x\\in B_N}|\\psi(x)|^2=1$, a strictly upper-triangular matrix $Q'\\in\\mathbb{F}_2^{N\\times N}$, and $c\\in B_N$.",
+      "id": "state-and-parameters",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ ψ : (Fin n → ZMod 2) → ℂ, (∑ x, Complex.normSq (ψ x)) = 1 →\n    ∀ (q : Matrix (Fin n) (Fin n) (ZMod 2)) (c : Fin n → ZMod 2),\n      ShannonBranchBound.IsStrictUpper q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the stabilizer standard form, $k=N$ and $R=I_N$, so the translation quotient has the single representative $t=0$.",
+      "id": "identity-branch",
+      "lean_fragment": "Complex.normSq (∑ x, star (ShannonBranchBound.stabAmp (Matrix.diagonal d + q) c x) * ψ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\phi_d(x)=2^{-N/2}(-1)^{x^{\\mathsf{T}}(\\operatorname{diag}(d)+Q')x}\\mathrm{i}^{\\sum_{j=1}^N\\widetilde{c}_j\\widetilde{x}_j}.$$",
+      "id": "stabilizer-amplitude",
+      "lean_fragment": "((Real.sqrt (2 ^ n))⁻¹ : ℂ) * (-1) ^ (Matrix.toQuadraticForm' q x).val *\n    Complex.I ^ (∑ i, (c i).val * (x i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In an exponent of $-1$, use the representative $0$ or $1$ of the binary-field value. In the exponent of $\\mathrm{i}$, the tildes denote the representatives $0,1$ and the sum is taken in the integers.",
+      "id": "phase-conventions",
+      "lean_fragment": "(-1) ^ (Matrix.toQuadraticForm' q x).val *\n    Complex.I ^ (∑ i, (c i).val * (x i).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p_{Q',c}(d)=\\left|\\sum_{x\\in B_N}\\overline{\\phi_d(x)}\\,\\psi(x)\\right|^2,\\qquad q(d)=\\left|\\sum_{x\\in B_N}2^{-N/2}(-1)^{d\\cdot x}|\\psi(x)|\\right|^2.$$",
+      "id": "measurement-law",
+      "lean_fragment": "Complex.normSq (∑ x, star (ShannonBranchBound.stabAmp (Matrix.diagonal d + q) c x) * ψ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p_{Q',c}(d)=\\left|\\sum_{x\\in B_N}\\overline{\\phi_d(x)}\\,\\psi(x)\\right|^2,\\qquad q(d)=\\left|\\sum_{x\\in B_N}2^{-N/2}(-1)^{d\\cdot x}|\\psi(x)|\\right|^2.$$\n\nHere $d\\cdot x$ is the binary dot product.",
+      "id": "comparison-law",
+      "lean_fragment": "Complex.normSq (∑ x, star (ShannonBranchBound.stabAmp (Matrix.diagonal d) 0 x) * (‖ψ x‖ : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_1(r)=-\\sum_{d\\in B_N}r(d)\\ln r(d)$ be the Shannon entropy in nats, with $0\\ln 0=0$.",
+      "id": "shannon-entropy",
+      "lean_fragment": "∑ d, Real.negMulLog (p d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every $N,\\psi,Q',c$ satisfying the stated assumptions?\n\n$$S_1(q)\\le S_1(p_{Q',c})$$",
+      "id": "inequality-and-direction",
+      "lean_fragment": "ShannonBranchBound.shannonEntropy (ShannonBranchBound.absProb ψ) ≤\n        ShannonBranchBound.shannonEntropy (ShannonBranchBound.overlapProb q c ψ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd8195d59bcc683be3d5841ed1a5137329eb62fd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition fixes the allowed identity branch of the standard form and makes the lower bound pointwise over the finite phase parameters. This gives an exact Lean target for proof or disproof.",
+      "credit": "Poetri Sonya Tarabunga, Martina Frau, Tobias Haug, Emanuele Tirrito and Lorenzo Piroli conjectured Eq. (69) at Shannon order in arXiv:2411.05766v1 (2024), §V.C p.10. Appendix C.1 treats integer orders above one. The later fixed TrureTuring theorem refutes the identity branch using three qubits.",
+      "motivation": "The proposed comparison entropy supplies a lower bound for pruning branches during minimization of Shannon measurement entropy over stabilizer bases. Its validity determines whether that pruning has a universal guarantee.",
+      "statement": "In the identity branch, for each $d\\in B_N$ let the stabilizer basis amplitude at $x\\in B_N$ be\n\n$$\\phi_d(x)=2^{-N/2}(-1)^{x^{\\mathsf{T}}(\\operatorname{diag}(d)+Q')x}\\mathrm{i}^{\\sum_{j=1}^N\\widetilde{c}_j\\widetilde{x}_j}.$$\n\nDefine the measurement law and the comparison law by\n\n$$p_{Q',c}(d)=\\left|\\sum_{x\\in B_N}\\overline{\\phi_d(x)}\\,\\psi(x)\\right|^2,\\qquad q(d)=\\left|\\sum_{x\\in B_N}2^{-N/2}(-1)^{d\\cdot x}|\\psi(x)|\\right|^2.$$\n\nHere $d\\cdot x$ is the binary dot product. Let $S_1(r)=-\\sum_{d\\in B_N}r(d)\\ln r(d)$ be the Shannon entropy in nats, with $0\\ln 0=0$. Does the following inequality hold for every $N,\\psi,Q',c$ satisfying the stated assumptions?\n\n$$S_1(q)\\le S_1(p_{Q',c})$$",
+      "title": "Shannon branch-and-bound conjecture for the identity stabilizer branch"
+    },
+    "zh": {
+      "contribution": "冻结命题选取标准形所允许的恒等矩阵支路，把香农熵下界写为每一组有限相位参数均满足的精确 Lean 命题，供证明或否证。",
+      "credit": "Poetri Sonya Tarabunga、Martina Frau、Tobias Haug、Emanuele Tirrito 和 Lorenzo Piroli 在 arXiv:2411.05766v1（2024）第 V.C 节第 10 页提出式（69）的香农阶猜想。附录 C.1 给出大于一的整数阶证明，后续 TrureTuring 固定声明以三量子比特否证恒等矩阵支路。",
+      "motivation": "论文提出比较熵作为下界，用于在稳定子基上最小化香农测量熵时进行分支定界剪枝。该下界的有效性关系到剪枝是否具有普遍保证。",
+      "statement": "在恒等矩阵支路上，对每个 $d\\in B_N$，定义对应稳定子基向量在 $x\\in B_N$ 处的振幅。\n\n$$\\phi_d(x)=2^{-N/2}(-1)^{x^{\\mathsf{T}}(\\operatorname{diag}(d)+Q')x}\\mathrm{i}^{\\sum_{j=1}^N\\widetilde{c}_j\\widetilde{x}_j}.$$\n\n定义测量分布和用于比较的分布。\n\n$$p_{Q',c}(d)=\\left|\\sum_{x\\in B_N}\\overline{\\phi_d(x)}\\,\\psi(x)\\right|^2,\\qquad q(d)=\\left|\\sum_{x\\in B_N}2^{-N/2}(-1)^{d\\cdot x}|\\psi(x)|\\right|^2.$$\n\n这里 $d\\cdot x$ 是二元域内积。记 $S_1(r)=-\\sum_{d\\in B_N}r(d)\\ln r(d)$ 为用自然对数计算的香农熵，并约定 $0\\ln 0=0$。对满足假设的所有 $N,\\psi,Q',c$，下式是否成立？\n\n$$S_1(q)\\le S_1(p_{Q',c})$$",
+      "title": "稳定子恒等矩阵支路上的香农熵分支定界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-012347-95F1-TarabungaEtAlShannonBranchBound",
+  "review_scope": {
+    "boundary_cases": "Positive dimension includes one qubit. Zero matrices, phases, amplitudes and overlaps are allowed. Zero probability gives zero entropy contribution and equality satisfies the bound.",
+    "correspondence": {
+      "conclusion": "Comparison entropy is at most each measurement entropy, equivalently a lower bound on their finite minimum within the identity branch.",
+      "correspondence": "The frozen README states the specialized formulas explicitly. Lean uses Fin n → ZMod 2, the diagonal matrix plus strict upper part, conjugated squared overlaps and Real.negMulLog. The universal quantifiers and implication premises match the stated assumptions.",
+      "definitions": "Binary words, upper triangular matrix decomposition, binary quadratic sign, integer-lifted complex phase, two squared-overlap laws and the natural-log Shannon sum.",
+      "hypotheses": "Positive natural qubit count, normalized complex amplitude function, strictly upper triangular binary matrix and arbitrary binary phase vector.",
+      "reviewer": "site-review-lO-3oAMfW_PCLKSRGXE4OeT20irIAWv9i4CgM1MfmUU",
+      "scope": "The precise target is the allowed identity branch of the conjectured Shannon bound in arXiv v1. Its refutation disproves the general universal bound. The integer-order proof and independent strong monotonicity questions have separate scope.",
+      "source_statement": "Section V.C p.9 Eq. (69), conjectured at Shannon order on p.10, specialized to k=N, R=I_N with the trivial translation quotient."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, binary fields, matrices, real square root, complex phases, norm square, conjugation and Real.negMulLog. The existing negation is recorded at a separate fixed TrureTuring declaration.",
+    "domains": "Finite binary words and matrices, normalized complex amplitudes and real-valued probability entropy. Every diagonal label ranges over the same finite binary word space.",
+    "nonvacuity": "Unit computational basis states exist for every positive dimension, the zero matrix and phase are admissible, and the source standard form gives orthonormal measurement bases.",
+    "preparer": "site-publication-fd8195d59bcc683be3d5841ed1a5137329eb62fd",
+    "reviewer": "site-review-lO-3oAMfW_PCLKSRGXE4OeT20irIAWv9i4CgM1MfmUU",
+    "source_sha256": "be24e13030b8d872afaeeb6a28dd7d7a1e754c350a2580700af96960ea67e3b5",
+    "target_digest": "e1185c296bbd42a0ef25ff21c9356ca320e333354ef926a77ffc4784c9e8afd0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Poetri Sonya Tarabunga",
+      "Martina Frau",
+      "Tobias Haug",
+      "Emanuele Tirrito",
+      "Lorenzo Piroli"
+    ],
+    "locator": "§V.C, p. 10, the paragraph beginning “We employed this method” that conjectures Eq. (69) for α = 1. The standard form, the two laws, and Eq. (69) are on p. 9. The target specializes to k = N and R = I_N.",
+    "path": "README.md",
+    "prior_credit": "Tarabunga, Frau, Haug, Tirrito and Piroli proved Eq. (69) for integer α > 1 in Appendix C.1 and conjectured the Shannon case in §V.C. TrureTuring later formalized a three-qubit refutation in the identity branch at the fixed Lean declaration cited below.",
+    "revision": "fd8195d59bcc683be3d5841ed1a5137329eb62fd",
+    "sha256": "be24e13030b8d872afaeeb6a28dd7d7a1e754c350a2580700af96960ea67e3b5"
+  },
+  "source_digest": "be24e13030b8d872afaeeb6a28dd7d7a1e754c350a2580700af96960ea67e3b5",
+  "sources": {
+    "README.md": {
+      "sha256": "be24e13030b8d872afaeeb6a28dd7d7a1e754c350a2580700af96960ea67e3b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef ShannonBranchBound.IsStrictUpper {n : ℕ} (q : Matrix (Fin n) (Fin n) (ZMod 2)) : Prop :=\n  ∀ i j, ¬ i < j → q i j = 0\n\nnoncomputable def ShannonBranchBound.stabAmp {n : ℕ}\n    (q : Matrix (Fin n) (Fin n) (ZMod 2)) (c x : Fin n → ZMod 2) : ℂ :=\n  ((Real.sqrt (2 ^ n))⁻¹ : ℂ) * (-1) ^ (Matrix.toQuadraticForm' q x).val *\n    Complex.I ^ (∑ i, (c i).val * (x i).val)\n\nnoncomputable def ShannonBranchBound.overlapProb {n : ℕ}\n    (q : Matrix (Fin n) (Fin n) (ZMod 2)) (c : Fin n → ZMod 2)\n    (ψ : (Fin n → ZMod 2) → ℂ) (d : Fin n → ZMod 2) : ℝ :=\n  Complex.normSq (∑ x, star (ShannonBranchBound.stabAmp (Matrix.diagonal d + q) c x) * ψ x)\n\nnoncomputable def ShannonBranchBound.absProb {n : ℕ}\n    (ψ : (Fin n → ZMod 2) → ℂ) (d : Fin n → ZMod 2) : ℝ :=\n  Complex.normSq (∑ x, star (ShannonBranchBound.stabAmp (Matrix.diagonal d) 0 x) * (‖ψ x‖ : ℂ))\n\nnoncomputable def ShannonBranchBound.shannonEntropy {n : ℕ}\n    (p : (Fin n → ZMod 2) → ℝ) : ℝ :=\n  ∑ d, Real.negMulLog (p d)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ ψ : (Fin n → ZMod 2) → ℂ, (∑ x, Complex.normSq (ψ x)) = 1 →\n    ∀ (q : Matrix (Fin n) (Fin n) (ZMod 2)) (c : Fin n → ZMod 2),\n      ShannonBranchBound.IsStrictUpper q →\n      ShannonBranchBound.shannonEntropy (ShannonBranchBound.absProb ψ) ≤\n        ShannonBranchBound.shannonEntropy (ShannonBranchBound.overlapProb q c ψ)\n",
+    "state": "preparing",
+    "target_digest": "e1185c296bbd42a0ef25ff21c9356ca320e333354ef926a77ffc4784c9e8afd0"
+  },
+  "target_id": "proposition"
+}

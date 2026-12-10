@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One qubit is included, zero qubits are excluded, and zero matrix and zero phase are allowed.",
+      "clause": "state-and-parameters",
+      "conclusion": "Every permitted combination enters the entropy comparison in wishpool_target_prop, preserving the scope of the restricted source question.",
+      "definitions": "Fin n → ZMod 2 is the binary word space. Complex.normSq gives the squared modulus. IsStrictUpper sets all entries on or below the diagonal to zero.",
+      "dependencies": "The words, matrices, norm square and finite sum use Mathlib. The local predicate explicitly fixes strict upper triangularity.",
+      "hypotheses": "The exact assumptions are positive dimension, squared norm one and strict upper triangularity. The binary phase vector ranges freely.",
+      "nonvacuity": "A computational basis vector is normalized in every positive dimension, and the zero upper matrix and phase satisfy the assumptions.",
+      "quantifiers": "All positive natural dimensions, normalized complex amplitude functions, strict upper binary matrices and binary phase vectors are universally quantified.",
+      "scope_and_credit": "Tarabunga et al. §V.C p.9 Eq. (67) and the standard-form discussion supply the parameters. The frozen target selects the allowed full-support identity branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is trivial even when N=1, and the full collection of 2^N diagonal choices gives the basis.",
+      "clause": "identity-branch",
+      "conclusion": "The overlap is evaluated directly at ψ x and the measurement law has only the diagonal index, precisely as represented in Lean.",
+      "definitions": "The identity has rank N and image the full ambient binary space, so the translation quotient has one class and Rx+t=x.",
+      "dependencies": "Finite binary indexing and matrix diagonals in Mathlib directly represent this specialization in overlapProb.",
+      "hypotheses": "This choice satisfies the rank condition from the source. All remaining upper-triangular and phase parameters remain available.",
+      "nonvacuity": "The identity exists in every positive dimension and has the required rank. The zero strict upper part and phase are admissible.",
+      "quantifiers": "For k=N and R equal to the identity, both computational word x and diagonal index d range over all binary words of length N.",
+      "scope_and_credit": "Eq. (67) on p.9 permits this rank-N identity branch. A violation within it contradicts the conjectured universal bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The phase can equal one for the zero vector, and the normalization is positive and defined for all positive N.",
+      "clause": "stabilizer-amplitude",
+      "conclusion": "The local stabAmp at the sum of the diagonal matrix and strict upper part is the coefficient defined in the frozen formula.",
+      "definitions": "The inverse square root equals 2^(-N/2), and overlapProb supplies Matrix.diagonal d + q, exactly diag(d)+Q′. The remaining factors are the quadratic sign and imaginary phase.",
+      "dependencies": "Mathlib Matrix.toQuadraticForm′, ZMod.val, Real.sqrt, Complex.I and finite sums implement the displayed factors.",
+      "hypotheses": "The strict-upper condition applies to q, while d supplies its arbitrary diagonal. All matrix entries and words are binary.",
+      "nonvacuity": "Each phase factor has unit modulus, and 2^N words with the displayed normalization give a unit basis vector.",
+      "quantifiers": "For every d and x in the binary word space, the coefficient has the same fixed N, Q′ and c.",
+      "scope_and_credit": "The paper gives the standard form in §V.C p.9 Eq. (67), with Q decomposed into diagonal and strict upper parts, and Appendix C.2 Eq. (C4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero bits contribute zero. A natural sum exceeding one remains a valid exponent, including the resulting imaginary phase.",
+      "clause": "phase-conventions",
+      "conclusion": "The result preserves the binary sign and the powers of i, including phase exponents two and three.",
+      "definitions": "The quadratic form is evaluated in ZMod 2 and lifted by val. Each factor of the i-exponent is lifted first and then summed in naturals.",
+      "dependencies": "ZMod.val returns natural representatives and the finite natural sum avoids reduction of the exponent of Complex.I modulo two.",
+      "hypotheses": "All representatives are zero or one. Their ordinary integer sum is nonnegative, so the natural sum computes the same exponent.",
+      "nonvacuity": "Every dimension allows the zero phase word, and the definition also accepts every nonzero binary phase word.",
+      "quantifiers": "The exponent convention applies at every permitted matrix and every pair of binary words c and x.",
+      "scope_and_credit": "Eq. (67) and Appendix C.2 Eq. (C4) give the source phases. The fixed archive explicitly identifies their integer lift convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An overlap can be zero through exact cancellation. Every diagonal label, including the zero label, is present.",
+      "clause": "measurement-law",
+      "conclusion": "The value of p_{Q′,c}(d) is overlapProb q c ψ d, with conjugation on the basis coefficient and square outside the sum.",
+      "definitions": "Complex star conjugates the basis coefficient, and Complex.normSq squares the magnitude of the entire inner product.",
+      "dependencies": "The definition reuses stabAmp and Mathlib complex conjugation, norm square and the finite sum over binary functions.",
+      "hypotheses": "The state is normalized and the strict upper matrix and phase vector define the orthonormal basis from the source.",
+      "nonvacuity": "The source states that these basis states are orthonormal, so the normalized state has nonnegative squared overlaps of total mass one.",
+      "quantifiers": "For every diagonal index d and fixed permitted state and phase parameters, the sum covers all binary words x.",
+      "scope_and_credit": "Section V.C p.9 lines 657–670 defines the measurement law as the squared overlap with the standard-form stabilizer state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero state amplitudes and zero comparison probabilities are allowed, including cancellation at some diagonal labels.",
+      "clause": "comparison-law",
+      "conclusion": "The full squared overlap is the stated comparison law q(d), with real signs unaffected by conjugation.",
+      "definitions": "The source uses the absolute state amplitudes and diagonal-only sign. The binary diagonal quadratic form equals d dot x because bits square to themselves.",
+      "dependencies": "Mathlib norm, complex coercion, conjugation and norm square are used with the local stabAmp restricted to its diagonal argument.",
+      "hypotheses": "Taking the modulus of each complex amplitude preserves the sum of squared magnitudes. The basis uses zero strict upper part and zero phase.",
+      "nonvacuity": "The absolute-amplitude state remains normalized, and the zero-phase diagonal-sign vectors form the source orthonormal basis.",
+      "quantifiers": "The comparison law is defined for every diagonal index and every normalized state, independently of the strict upper part and phase.",
+      "scope_and_credit": "Section V.C p.9 lines 679–688 defines q_R by replacing amplitudes with their absolute values. The target is its identity specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero probability contributes zero and a unit probability also contributes zero, including distributions supported on one atom.",
+      "clause": "shannon-entropy",
+      "conclusion": "The local shannonEntropy computes exactly the negative natural-log sum for either distribution.",
+      "definitions": "Real.negMulLog is the negative product of its argument with the natural logarithm, giving entropy in nats.",
+      "dependencies": "The entropy definition uses Mathlib Real.negMulLog and a BigOperators finite sum over binary indices.",
+      "hypotheses": "Both laws are normalized squared-overlap probabilities, so their entries are nonnegative and zero is permitted.",
+      "nonvacuity": "Normalized states measured in an orthonormal basis give genuine probability laws; the formula is also defined at sparse laws.",
+      "quantifiers": "For each of the two laws, the sum includes all diagonal indices in the finite binary word domain.",
+      "scope_and_credit": "The paper conjectures α=1 in §V.C p.10. The probability Rényi entropy at order one is the Shannon entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted, a strict violation negates the proposition, and integer orders greater than one lie outside this Shannon target.",
+      "clause": "inequality-and-direction",
+      "conclusion": "The minimum bound of Eq. (69) is equivalent to this lower bound on every individual measurement entropy at fixed R=I. The non-strict inequality direction agrees.",
+      "definitions": "The left side is entropy of the comparison law, and the right side is entropy of the original stabilizer measurement law.",
+      "dependencies": "The conclusion combines the local comparison distribution, measurement distribution and Shannon entropy under the stated Lean universal premises.",
+      "hypotheses": "The finite set of admissible Q′ and c is nonempty because all entries are binary and zero parameters are allowed.",
+      "nonvacuity": "The finite nonempty parameter set admits an actual minimum at each positive dimension, and the unit-state domain contains basis states.",
+      "quantifiers": "The enclosing proposition universally quantifies every admissible positive N, normalized state, strict upper matrix and phase.",
+      "scope_and_credit": "The original authors conjectured the extension to α=1 in §V.C p.10 lines 735–741. The fixed TrureTuring result later refutes this identity-branch claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7f64ad416a1b9349997c814a8150a4ada5acc94a69dfa9d10fa7c6828be9dd5",
+  "repository": "lean4human/L4H-20261210-012347-95F1-TarabungaEtAlShannonBranchBound",
+  "reviewer_operation": "site-review-lO-3oAMfW_PCLKSRGXE4OeT20irIAWv9i4CgM1MfmUU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewed clauses cover all mathematical obligations from the frozen original statement and assumptions. They account for the positive dimension, unit complex state, strict upper binary matrix, unrestricted binary phase vector, full-rank identity branch with trivial translation, both phase conventions, both squared-overlap laws indexed by the full binary word space, Shannon entropy with its zero endpoint, and the universal non-strict inequality in the direction of Eq. (69). The paper on p.9 states a minimum over finite nonempty phase parameters and p.10 conjectures the lower bound for α=1. Pointwise universal comparison is equivalent to the minimum inequality in this branch. Both decoded locale texts and the frozen Lean target agree with every obligation.",
+  "source_digest": "be24e13030b8d872afaeeb6a28dd7d7a1e754c350a2580700af96960ea67e3b5",
+  "target_id": "proposition"
+}
